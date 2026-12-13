@@ -1,123 +1,158 @@
-%<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Красивые места мира</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<title>Из Томска в мир</title>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: Manrope, sans-serif; background: #071a22; color: #fff; line-height: 1.55; }
-  header { min-height: 75vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 8vw 6vw;
-    background: linear-gradient(transparent 40%, #071a22), var(--img, none) center/cover, linear-gradient(160deg, #1b2a6b, #1f8a96 55%, #ffb37a); }
-  h1, h2 { font-family: Unbounded, sans-serif; line-height: 1.15; }
-  h1 { font-size: clamp(2rem, 7vw, 5rem); max-width: 12ch; margin-bottom: 16px; }
-  nav { position: sticky; top: 0; z-index: 1; display: flex; gap: 8px; overflow-x: auto; padding: 12px 6vw; background: #071a22ee; }
-  nav a { color: #fff; text-decoration: none; white-space: nowrap; padding: 8px 16px; border: 1px solid #ffffff44; border-radius: 30px; }
-  nav a:hover, nav a:focus { background: #fff; color: #071a22; }
-  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; padding: 24px 6vw; }
-  section { min-height: 430px; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; border-radius: 24px; scroll-margin-top: 70px;
-    background: linear-gradient(transparent 25%, #000c), var(--img) center/cover, linear-gradient(160deg, var(--c), #0b2530); transition: transform .3s; }
-  section:hover { transform: translateY(-6px); }
-  h2 { font-size: 1.45rem; }
-  .country { opacity: .75; margin-bottom: 10px; }
-  footer { text-align: center; padding: 30px; opacity: .7; }
+  body { font: 16px/1.6 'Golos Text', sans-serif; color: #4a4266; min-height: 100vh; background: radial-gradient(circle at 10% 0, #bfe8dcaa, transparent 45%), radial-gradient(circle at 95% 20%, #dccff5aa, transparent 45%), #fdf3f4; background-attachment: fixed; }
+  nav { position: sticky; top: 10px; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: fit-content; max-width: 94%; margin: 10px auto; padding: 6px; border-radius: 30px; background: #ffffffb0; border: 1px solid #e4d9f2; backdrop-filter: blur(14px); }
+  nav a { color: inherit; text-decoration: none; padding: 8px 16px; border-radius: 24px; transition: background .2s; }
+  nav a.on, nav a:hover { background: #dccff5; }
+  main { max-width: 1200px; margin: auto; padding: 14px 4vw 70px; }
+  h1, h3, .total { font-family: Prata, serif; font-weight: 400; }
+  h1 { font-size: clamp(2.2rem, 7vw, 4.8rem); line-height: 1.1; margin: 8px 0 14px; }
+  h3 { font-size: 1.6rem; }
+  p { margin-bottom: 6px; }
+  .hero { min-height: 80vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; padding: 7vw 5vw; border-radius: 36px; background: linear-gradient(transparent 30%, #fff6f7f2), var(--img, none) center/cover, linear-gradient(160deg, #bfe8dc, #dccff5); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 22px; margin-top: 24px; }
+  .card { position: relative; min-height: 440px; display: flex; align-items: flex-end; border-radius: 28px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 10px 30px #9c8bc733; transition: transform .3s, box-shadow .3s; }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 22px 44px #9c8bc766; }
+  .pic { background: var(--img, none) center/cover, linear-gradient(150deg, #bfe8dc, #dccff5); }
+  .card .pic { position: absolute; inset: 0; }
+  .body { position: relative; width: 100%; padding: 70px 22px 22px; background: linear-gradient(transparent, #fffafbf2 45%); }
+  .pic.big { height: 65vh; border-radius: 36px; margin-bottom: 22px; }
+  .btn, input, select { font: inherit; padding: 10px 18px; border-radius: 30px; border: 1px solid #d5c8ee; background: #fff; color: inherit; text-decoration: none; display: inline-block; cursor: pointer; }
+  
+  .btn.main { background: #ffd3c4; border-color: #ffd3c4; color: #4a4266; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+  .total { font-size: clamp(2.2rem, 8vw, 4rem); color: #8a6fc0; margin-top: 20px; }
+  small { opacity: .75; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Красивые места мира</h1>
-  <p>Шесть направлений, куда можно отправиться в путешествие</p>
-</header>
 <nav>
-  <a href="#santorini">Санторини</a>
-  <a href="#kyoto">Киото</a>
-  <a href="#plitvice">Плитвицы</a>
-  <a href="#cappadocia">Каппадокия</a>
-  <a href="#lofoten">Лофотены</a>
-  <a href="#bali">Бали</a>
-  <a href="#prices">Цены</a>
+  <a href="#home">Главная</a><a href="#places">Места</a><a href="#calc">Калькулятор</a><a href="#fav">Избранное</a><a href="#about">О поездке</a>
 </nav>
-<main>
-  <section id="santorini" style="--img:url(santorini.jpg); --c:#2f6fb5">
-    <h2>Санторини</h2>
-    <p class="country">Греция</p>
-    <p>Белые дома на скалах, синие купола и знаменитые закаты в деревне Ия.</p>
-    <p><b>Когда ехать:</b> май, июнь или сентябрь.</p>
-  </section>
-  <section id="kyoto" style="--img:url(kyoto.jpg); --c:#d9728b">
-    <h2>Киото</h2>
-    <p class="country">Япония</p>
-    <p>Старинные храмы, сады и тысячи красных ворот святилища Фусими Инари.</p>
-    <p><b>Когда ехать:</b> весной на цветение сакуры или в ноябре.</p>
-  </section>
-  <section id="plitvice" style="--img:url(plitvice.jpg); --c:#2a9d8f">
-    <h2>Плитвицкие озёра</h2>
-    <p class="country">Хорватия</p>
-    <p>Бирюзовые озёра, соединённые водопадами, и деревянные тропы над водой.</p>
-    <p><b>Когда ехать:</b> с мая по октябрь.</p>
-  </section>
-  <section id="cappadocia" style="--img:url(cappadocia.jpg); --c:#c9763f">
-    <h2>Каппадокия</h2>
-    <p class="country">Турция</p>
-    <p>Причудливые скалы, пещерные города и полёты на воздушных шарах на рассвете.</p>
-    <p><b>Когда ехать:</b> весной или осенью.</p>
-  </section>
-  <section id="lofoten" style="--img:url(lofoten.jpg); --c:#4a5d8f">
-    <h2>Лофотенские острова</h2>
-    <p class="country">Норвегия</p>
-    <p>Острые горы прямо из моря, красные рыбацкие домики и северное сияние.</p>
-    <p><b>Когда ехать:</b> летом за белыми ночами, зимой за сиянием.</p>
-  </section>
-  <section id="bali" style="--img:url(bali.jpg); --c:#4f8a3c">
-    <h2>Бали</h2>
-    <p class="country">Индонезия</p>
-    <p>Зелёные рисовые террасы, храмы у океана и пляжи для сёрфинга.</p>
-    <p><b>Когда ехать:</b> с мая по сентябрь, в сухой сезон.</p>
-  </section>
-</main>
-<div class="prices" id="prices">
-<style>
-  .prices { padding: 24px 6vw; }
-  .scroll { overflow-x: auto; margin: 16px 0; background: #0f2c38; border-radius: 18px; }
-  table { width: 100%; min-width: 640px; border-collapse: collapse; }
-  th, td { padding: 14px; text-align: left; border-bottom: 1px solid #ffffff22; }
-</style>
-<h2>Сколько стоит поездка из Томска</h2>
-<p>На одного человека, 7 ночей, без еды и визы.</p>
-<div class="scroll"><table>
-<tr><th>Место</th><th>Перелёт туда-обратно</th><th>Эконом</th><th>Средний</th><th>Комфорт</th></tr>
-<tr><th>Каппадокия</th><td>от 42 500 ₽ (до Стамбула)</td><td>70 000 ₽</td><td>110 000 ₽</td><td>180 000 ₽</td></tr>
-<tr><th>Бали</th><td>от 65 500 ₽</td><td>80 000 ₽</td><td>130 000 ₽</td><td>220 000 ₽</td></tr>
-<tr><th>Киото</th><td>от 93 700 ₽ (до Токио)</td><td>140 000 ₽</td><td>185 000 ₽</td><td>300 000 ₽</td></tr>
-<tr><th>Санторини</th><td>от 58 700 ₽ (до Афин)</td><td>100 000 ₽</td><td>160 000 ₽</td><td>300 000 ₽</td></tr>
-<tr><th>Плитвицы</th><td>от 94 700 ₽ (до Загреба)</td><td>120 000 ₽</td><td>160 000 ₽</td><td>240 000 ₽</td></tr>
-<tr><th>Лофотены</th><td>от 102 300 ₽ (до Осло)</td><td>160 000 ₽</td><td>220 000 ₽</td><td>340 000 ₽</td></tr>
-</table></div>
-<p>Цены примерные, собраны в декабре 2026 года. Перелёты взяты с сайтов поиска билетов (могут быть старыми), отели, переезды и экскурсии оценены ориентировочно. Проверьте цены на свои даты.</p>
-<p>Визы: Греция, Хорватия и Норвегия требуют шенген, Япония требует свою визу, на Бали визу дают по прибытии.</p>
-</div>
-<footer>Перед поездкой проверьте визовые правила и цены на билеты.</footer>
+<main id="app"></main>
 <script>
-const photos = { hero: 'Moraine Lake', santorini: 'Oia, Greece', kyoto: 'Fushimi Inari-taisha',
-  plitvice: 'Plitvice Lakes National Park', cappadocia: 'Cappadocia', lofoten: 'Reine, Norway', bali: 'Tanah Lot' };
-for (const [id, title] of Object.entries(photos)) {
-  const box = id === 'hero' ? document.querySelector('header') : document.getElementById(id);
-  fetch('https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=1280&format=json&origin=*&titles=' + encodeURIComponent(title))
-    .then(r => r.json())
-    .then(d => {
-      const img = Object.values(d.query.pages)[0].thumbnail;
-      if (!img) return;
-      box.style.setProperty('--img', 'url("' + img.source + '")');
-      const a = document.createElement('a');
-      a.href = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(title);
-      a.textContent = 'Источник фото: Википедия';
-      a.style.cssText = 'color:#fff;opacity:.7;font-size:.75rem;margin-top:8px';
-      box.appendChild(a);
-    })
-    .catch(() => {});
+// id, название, страна, тип, сезон, перелёт, эконом, средний, комфорт, описание, что посмотреть, статья для фото
+const P = [
+ ['santorini','Санторини','Греция','Море','май, июнь, сентябрь',58700,100000,160000,300000,'Белые дома на скалах и знаменитые закаты.','Деревня Ия, город Фира, красный пляж','Oia, Greece'],
+ ['kyoto','Киото','Япония','Город','март–апрель, ноябрь',93700,140000,185000,300000,'Старинные храмы, сады и красные ворота.','Фусими Инари, Киёмидзу-дэра, Арасияма','Fushimi Inari-taisha'],
+ ['plitvice','Плитвицкие озёра','Хорватия','Природа','май–октябрь',94700,120000,160000,240000,'Бирюзовые озёра и водопады.','Деревянные тропы, большой водопад, катер по озеру','Plitvice Lakes National Park'],
+ ['cappadocia','Каппадокия','Турция','Природа','весна и осень',42500,70000,110000,180000,'Причудливые скалы и воздушные шары.','Гёреме, подземный город Деринкую, полёт на шаре','Cappadocia'],
+ ['lofoten','Лофотены','Норвегия','Природа','июнь–август или зима',102300,160000,220000,340000,'Горы из моря и северное сияние.','Деревня Рейне, гора Рейнебринген, рыбацкие домики','Reine, Norway'],
+ ['bali','Бали','Индонезия','Море','май–сентябрь',65500,80000,130000,220000,'Рисовые террасы, храмы и океан.','Храм Танах-Лот, террасы Тегаллаланг, Убуд','Tanah Lot'],
+ ['baikal','Байкал','Россия','Природа','июль–август или февраль–март',20000,45000,70000,120000,'Самое глубокое озеро на Земле.','Остров Ольхон, мыс Хобой, Листвянка','Lake Baikal'],
+ ['altai','Горный Алтай','Россия','Природа','июнь–сентябрь',12000,35000,60000,110000,'Горы, бирюзовые реки и перевалы.','Чуйский тракт, Гейзерное озеро, слияние Чуи и Катуни','Altai Mountains'],
+ ['istanbul','Стамбул','Турция','Город','апрель–июнь, сентябрь–октябрь',42500,70000,100000,170000,'Город на двух частях света.','Айя-София, Голубая мечеть, Гранд-базар, Босфор','Istanbul'],
+ ['dubai','Дубай','ОАЭ','Город','ноябрь–март',50000,90000,140000,280000,'Небоскрёбы, пустыня и тёплое море.','Бурдж-Халифа, старый город, сафари в пустыне','Dubai'],
+ ['phuket','Пхукет','Таиланд','Море','ноябрь–апрель',60000,90000,130000,230000,'Пляжи, острова и тропики.','Большой Будда, старый город, острова Пхи-Пхи','Phuket Province'],
+ ['halong','Бухта Халонг','Вьетнам','Природа','март–апрель, октябрь–ноябрь',70000,100000,140000,230000,'Тысячи известняковых островов в море.','Круиз с ночёвкой, пещеры, каяки','Ha Long Bay'],
+ ['rome','Рим','Италия','Город','апрель–май, сентябрь–октябрь',70000,120000,170000,300000,'Античные памятники прямо на улицах.','Колизей, Пантеон, фонтан Треви, Ватикан','Rome'],
+ ['paris','Париж','Франция','Город','апрель–июнь, сентябрь',75000,135000,190000,340000,'Музеи, бульвары и уютные кафе.','Эйфелева башня, Лувр, Монмартр','Paris']
+].map(a => Object.fromEntries('id name country type season flight eco mid lux text see wiki'.split(' ').map((k,i) => [k,a[i]])));
+
+// еда, язык, валюта, сколько дней, совет, въезд
+const INFO = {
+ santorini: ['мусака, морепродукты','греческий','евро','4–5','Закат в Ие очень людный, приходите заранее.','шенгенская виза'],
+ kyoto: ['рамен, матча, кайсэки','японский','иена','4–5','В храмы лучше идти рано утром.','японская виза'],
+ plitvice: ['форель, сыр, пршут','хорватский','евро','2–3','Нужна удобная обувь, купаться в озёрах нельзя.','шенгенская виза'],
+ cappadocia: ['кебаб в горшочке, манты','турецкий','лира','3–4','Заложите запасное утро: полёты отменяют из-за ветра.','без визы на короткую поездку'],
+ lofoten: ['треска, рыбный суп','норвежский','норвежская крона','5–7','Одевайтесь слоями, погода меняется быстро.','шенгенская виза'],
+ bali: ['наси-горенг, сатай','индонезийский','рупия','7–14','В храмы нужна закрывающая ноги одежда.','виза по прибытии'],
+ baikal: ['омуль, позы','русский','рубль','5–7','Зимой выходите на лёд только там, где это разрешено.','по паспорту РФ'],
+ altai: ['сыр, мёд, блюда из баранины','русский, алтайский','рубль','5–8','В горах холодно ночью и не везде есть связь.','по паспорту РФ'],
+ istanbul: ['симит, балык-экмек, пахлава','турецкий','лира','4–5','Купите транспортную карту Istanbulkart.','без визы на короткую поездку'],
+ dubai: ['шаурма, хумус, финики','арабский, английский','дирхам','5–7','Летом очень жарко, в мечетях нужна закрытая одежда.','без визы на короткую поездку'],
+ phuket: ['пад-тай, том-ям','тайский','бат','10–14','В море смотрите на флаги: волны бывают опасными.','без визы на короткую поездку'],
+ halong: ['суп фо, спринг-роллы, морепродукты','вьетнамский','донг','2–3 плюс Ханой','Выбирайте круиз по отзывам.','без визы на короткую поездку'],
+ rome: ['карбонара, пицца, джелато','итальянский','евро','4–5','Билеты в Колизей и Ватикан берите заранее.','шенгенская виза'],
+ paris: ['круассаны, луковый суп, крепы','французский','евро','4–6','Следите за карманами у достопримечательностей.','шенгенская виза']
+};
+
+const app = document.getElementById('app');
+const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+const photos = {};
+let fav = [];
+try { fav = JSON.parse(localStorage.getItem('fav')) || []; } catch (e) {}
+
+function photo(el, title) {
+  photos[title] ||= fetch('https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=1280&format=json&origin=*&titles=' + encodeURIComponent(title))
+    .then(r => r.json()).then(d => Object.values(d.query.pages)[0].thumbnail.source);
+  photos[title].then(src => el.style.setProperty('--img', `url("${src}")`)).catch(() => {});
 }
+
+const heart = p => `<button class="btn" data-fav="${p.id}">${fav.includes(p.id) ? '♥ В избранном' : '♡ В избранное'}</button>`;
+const card = p => `<article class="card"><div class="pic" data-wiki="${p.wiki}"></div><div class="body">
+  <h3>${p.name}</h3><small>${p.country}, ${p.type.toLowerCase()}</small><p>от ${rub(p.eco)}</p>
+  <div class="row"><a class="btn main" href="#${p.id}">Подробнее</a>${heart(p)}</div></div></article>`;
+
+const pages = {
+  home: () => `<div class="hero" data-wiki="Moraine Lake"><h1>Из Томска в мир</h1><p>Выберите место и посчитайте, сколько нужно на поездку.</p>
+    <div class="row"><a class="btn main" href="#places">Смотреть места</a><button class="btn" id="random">Мне повезёт</button></div></div>`,
+  places: () => `<h1>Куда поехать</h1><div class="row">
+    <input id="q" placeholder="Поиск по названию или стране" aria-label="Поиск">
+    <select id="type" aria-label="Тип отдыха"><option value="">Любой отдых</option><option>Море</option><option>Природа</option><option>Город</option></select>
+    <select id="max" aria-label="Бюджет"><option value="1e9">Любой бюджет</option><option value="80000">до 80 000 ₽</option><option value="120000">до 120 000 ₽</option></select>
+    </div><div class="grid" id="list"></div>`,
+  calc: () => `<h1>Калькулятор поездки</h1><p>Поездка на 7 ночей из Томска, без еды и визы.</p><div class="row">
+    <label>Место <select id="place">${P.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}</select></label>
+    <label>Бюджет <select id="tier"><option value="eco">Эконом</option><option value="mid">Средний</option><option value="lux">Комфорт</option></select></label>
+    <label>Людей <input id="people" type="number" min="1" max="10" value="1"></label>
+    <label>Месяцев до поездки <input id="months" type="number" min="1" max="36" value="6"></label></div><p class="total" id="sum" aria-live="polite"></p><p id="save"></p>`,
+  fav: () => `<h1>Избранное</h1>${fav.length ? `<div class="grid">${P.filter(p => fav.includes(p.id)).map(card).join('')}</div>` : '<p>Пока пусто. Нажмите «В избранное» у любого места.</p>'}`,
+  about: () => `<h1>О поездке</h1><p>Цены примерные, собраны в декабре 2026 года. Перелёты взяты с сайтов поиска билетов и могли измениться, отели, переезды и экскурсии оценены ориентировочно.</p>
+    <p>Для Байкала, Алтая, Стамбула, Дубая, Пхукета, Халонга, Рима и Парижа все цены оценены без поиска билетов. Правила въезда проверяйте перед поездкой.</p><p><small>Фотографии: статьи английской Википедии.</small></p>`
+};
+P.forEach(p => pages[p.id] = () => `<div class="pic big" data-wiki="${p.wiki}"></div><h1>${p.name}</h1><p>${p.country}. ${p.text}</p>
+  <p><b>Когда ехать:</b> ${p.season}</p><p><b>На сколько дней:</b> ${INFO[p.id][3]}</p>
+  <p><b>Что попробовать:</b> ${INFO[p.id][0]}</p><p><b>Язык:</b> ${INFO[p.id][1]}. <b>Валюта:</b> ${INFO[p.id][2]}</p>
+  <p><b>Въезд для россиян:</b> ${INFO[p.id][5]} (проверьте перед поездкой)</p><p><b>Совет:</b> ${INFO[p.id][4]}</p><p><b>Что посмотреть:</b> ${p.see}</p><p><b>Перелёт туда-обратно:</b> от ${rub(p.flight)}</p>
+  <p><b>Поездка:</b> эконом ${rub(p.eco)}, средний ${rub(p.mid)}, комфорт ${rub(p.lux)}</p>
+  <div class="row"><a class="btn main" href="#calc">Посчитать</a>${heart(p)}<a class="btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(p.wiki)}">Источник фото</a></div>`);
+
+let last = 'santorini';
+const $ = id => document.getElementById(id);
+const photosOn = () => app.querySelectorAll('[data-wiki]').forEach(el => photo(el, el.dataset.wiki));
+
+function filter() {
+  const q = $('q').value.toLowerCase();
+  const found = P.filter(p => (p.name + p.country).toLowerCase().includes(q) && (!$('type').value || p.type === $('type').value) && p.eco <= +$('max').value);
+  $('list').innerHTML = found.map(card).join('') || '<p>Ничего не найдено. Измените фильтры.</p>';
+  photosOn();
+}
+function count() {
+  const p = P.find(x => x.id === $('place').value);
+  const total = p[$('tier').value] * Math.max(1, +$('people').value);
+  $('sum').textContent = rub(total);
+  $('save').textContent = 'Откладывать в месяц: ' + rub(Math.ceil(total / Math.max(1, +$('months').value)));
+}
+function show() {
+  const page = location.hash.slice(1) in pages ? location.hash.slice(1) : 'home';
+  app.innerHTML = pages[page]();
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + page));
+  if (P.some(p => p.id === page)) last = page;
+  if (page === 'places') filter();
+  if (page === 'calc') { $('place').value = last; count(); }
+  photosOn();
+  scrollTo(0, 0);
+}
+app.addEventListener('input', () => { if ($('q')) filter(); if ($('place')) count(); });
+app.addEventListener('click', e => {
+  if (e.target.id === 'random') location.hash = P[Math.floor(Math.random() * P.length)].id;
+  const id = e.target.dataset.fav;
+  if (!id) return;
+  fav = fav.includes(id) ? fav.filter(x => x !== id) : [...fav, id];
+  try { localStorage.setItem('fav', JSON.stringify(fav)); } catch (err) {}
+  e.target.textContent = fav.includes(id) ? '♥ В избранном' : '♡ В избранное';
+  if (location.hash === '#fav') show();
+});
+addEventListener('hashchange', show);
+show();
 </script>
 </body>
 </html>
